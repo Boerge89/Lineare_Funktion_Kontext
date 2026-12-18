@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Lineare Funktionen im Kontext: Der Wassertank</title>
+<meta name="claude:search" content="Interaktive Lernseite zu linearen Funktionen im Kontext eines Wassertanks: Zuordnung finden, Funktionsgleichung mit dem Zwei-Punkte-Verfahren, y-Wert, x-Wert, Nullstelle und Schnittpunkt zweier Geraden. Lückentexte mit Auswahlfeldern, zweistufigen Tipps und mitwachsendem Graphen; am Ende eine Zusammenfassung. Wirkt wie ein Arbeitsblatt auf Millimeterpapier.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eaf1f5;--card:#fff;--ink:#14232e;--mut:#51636f;--line:#cbd8e0;--acc:#0b4f6c;--on:#fff;--ok:#16794c;--okb:#e2f4ea;--bad:#b3261e;--badb:#fdeceb;--tip:#fff4cf;--f:#1d4ed8;--g:#0d8a68;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171d;--card:#18232b;--ink:#e6eef3;--mut:#9db0bc;--line:#2d3f4b;--acc:#7cc4e4;--on:#08202c;--ok:#66d09a;--okb:#153326;--bad:#ff8f87;--badb:#3a1d1c;--tip:#3b3414;--f:#7ea6ff;--g:#52d1a8}}
+:root[data-theme="dark"]{--bg:#0f171d;--card:#18232b;--ink:#e6eef3;--mut:#9db0bc;--line:#2d3f4b;--acc:#7cc4e4;--on:#08202c;--ok:#66d09a;--okb:#153326;--bad:#ff8f87;--badb:#3a1d1c;--tip:#3b3414;--f:#7ea6ff;--g:#52d1a8}
+*,*::before,*::after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:Georgia,"Iowan Old Style",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:6px}h2{font-size:1.2rem;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:60ch}
+#pr{display:flex;gap:6px;align-items:center;margin-bottom:16px;flex-wrap:wrap}#pr span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.85rem;background:var(--card);color:var(--mut)}#pr span.on{background:var(--ok);border-color:var(--ok);color:#fff}#pt{margin-left:8px;color:var(--mut);font-size:.9rem}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 400px}aside{position:sticky;top:16px;align-self:start}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.card.done{border-color:var(--ok)}.card.lock{opacity:.5;pointer-events:none}.card.lock h2::after{content:"🔒"}
+.n{flex:none;width:30px;height:30px;border-radius:6px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 1rem system-ui}
+.card p{margin:0 0 8px}.eq{margin:4px 0;line-height:2.3;font-size:1.05rem;overflow-x:auto;white-space:nowrap}
+.g{font:inherit;text-align:center;padding:3px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}input.g{width:5.4em}.g:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.g.ok{border-color:var(--ok);background:var(--okb)}.g.bad{border-color:var(--bad);background:var(--badb)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{font:600 .95rem system-ui;padding:8px 14px;border-radius:8px;border:1.5px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer}.btn.s{background:transparent;color:var(--acc)}.btn:disabled{opacity:.55;cursor:default}
+.tip{background:var(--tip);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.95rem}.fb{margin-top:8px;font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+svg{width:100%;height:auto;display:block}svg text{font-size:11px;fill:var(--mut)}.gr{stroke:var(--line);fill:none}.ax{stroke:var(--ink);fill:none}
+#leg{font-weight:600;min-height:1.5em;margin-top:4px}.sm li{margin-bottom:8px}.v{margin:8px 0 12px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:8px}.v>b{display:block;margin-bottom:6px}.opts{display:flex;gap:8px;flex-wrap:wrap}.opt{font:inherit;padding:7px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.opt:hover:not(:disabled){border-color:var(--acc)}.opt:disabled{cursor:default;color:var(--ink)}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb);opacity:.7}.eb{margin-left:auto;font:700 .8rem system-ui;color:var(--bad);background:var(--badb);border-radius:6px;padding:2px 8px}
+</style></head><body><div class="wrap">
+<h1>Lineare Funktionen im Kontext: Der Wassertank</h1>
+<p class="sub">Löse die sechs Aufgaben der Reihe nach. Fülle die Lücken aus oder wähle die passende Antwort, dann prüfe. Zuerst klärst du, was gesucht ist, dann folgt die Rechnung. Bei jeder Aufgabe helfen dir zwei Tipps.</p>
+<div id="pr"></div>
+<div class="grid"><main>
+<div class="card"><b>Ausgangssituation</b><p>Ein Wassertank für die Gartenbewässerung wird regelmäßig geleert. Nach 4 Wochen sind noch 1800 Liter im Tank, nach 10 Wochen noch 900 Liter.</p></div>
+<div id="tasks"></div>
+<section class="card" id="sum" hidden><h2>🎉 Geschafft! Zusammenfassung</h2><p>Alle sechs Aufgaben sind gelöst. So gehst du mit linearen Funktionen im Kontext um:</p>
+<ol class="sm">
+<li><b>Zuordnung finden:</b> Was ist die Eingabe x, was die Ausgabe y? Hier: Zeit in Wochen → Wassermenge in Litern.</li>
+<li><b>Funktionsgleichung f(x) = m·x + b:</b> m = (y₂ − y₁) : (x₂ − x₁), dann einen Punkt einsetzen und nach b auflösen. Hier: f(x) = −150x + 2400. Weil m &lt; 0, fällt der Graph: 150 Liter weniger pro Woche. b = 2400 ist die Anfangsmenge (y-Achsenabschnitt).</li>
+<li><b>y-Wert zu gegebenem x:</b> einsetzen und ausrechnen: f(6) = −150·6 + 2400 = 1500.</li>
+<li><b>x-Wert zu gegebenem y:</b> f(x) = y setzen und umformen, erst den Summanden, dann den Faktor: f(x) = 600 ergibt x = 12.</li>
+<li><b>Nullstelle:</b> f(x) = 0 lösen: x = 16. Der Graph schneidet die x-Achse, der Tank ist leer.</li>
+<li><b>Schnittpunkt:</b> f(x) = g(x) gleichsetzen, nach x lösen (x = 8), dann x in f oder g einsetzen (y = 1200): S(8|1200).</li></ol>
+<div id="es"></div><p class="tip"><b>Merke:</b> Beim Teilen durch eine negative Zahl ändert sich das Vorzeichen: negativ geteilt durch negativ ergibt positiv. Schreibe Antworten immer mit Einheit.</p>
+<button class="btn" onclick="location.reload()">Nochmal üben</button></section>
+</main>
+<aside><div class="card"><b>Graph</b><svg id="gr" viewBox="0 0 400 300" role="img" aria-label="Koordinatensystem mit Zeit in Wochen und Wassermenge in Litern"></svg><div id="leg"></div></div></aside></div></div>
+<script>
+const $=id=>document.getElementById(id),O=(o,a)=>({o,a});
+const S1=["+ 2400","− 2400","÷ (−150)","· (−150)"],D=["÷ 150","÷ (−150)","· (−150)"],U=["Wassermenge in Litern","Zeit in Wochen","Anzahl der Tanks"];
+const T=[
+{t:"Zuordnung im Kontext finden",q:"Welche Größe wird welcher Größe zugeordnet?",
+tpl:`<div class=eq>Eingabegröße x ist die {0}.</div><div class=eq>Ausgabegröße y ist die {1}.</div><div class=eq>Messwerte als Punkte (x|y): P₁({2}|{3}) und P₂({4}|{5})</div><div class=eq>Mit der Zeit wird die Wassermenge {6}, der Graph ist {7}.</div>`,
+g:[O(U,1),O(U,0),4,1800,10,900,O(["kleiner","größer"],0),O(["fallend","steigend"],0)],
+ok:"Zuordnung: Zeit in Wochen → Wassermenge in Litern. Die Menge sinkt, also fällt der Graph.",
+h:["Die Zeit ist die Größe, die „von selbst“ läuft (x). Die Wassermenge hängt davon ab (y).","Die Angaben lauten „nach 4 Wochen 1800 Liter“ und „nach 10 Wochen 900 Liter“. Zuerst steht immer der x-Wert (Wochen), dann der y-Wert (Liter)."]},
+{t:"Funktionsgleichung aufstellen (Zwei-Punkte-Verfahren)",q:"Die Wassermenge hängt linear von der Zeit ab. Stelle mit den beiden Messpunkten aus Aufgabe 1 die Funktionsgleichung auf.",v:{o:["Ein Funktionswert f(…) zu einem gegebenen x","Die Gleichung f(x) = m·x + b mit Steigung m und y-Achsenabschnitt b","Ein x-Wert, bei dem f(x) einen bestimmten Wert hat"],a:1,ok:"Gesucht ist die Funktionsgleichung, also m und b. Dafür brauchst du zwei Punkte.",w:"Es ist kein einzelner Wert gefragt, sondern die ganze Funktion, die die Wassermenge in Abhängigkeit von der Zeit beschreibt."},
+tpl:`<b>Schritt 1: Steigung m</b><div class=eq>m = (y₂ − y₁) : (x₂ − x₁) = ({0} − {1}) : ({2} − {3}) = {4} : {5} = {6}</div><b>Schritt 2: y-Achsenabschnitt b</b><div class=eq>y = m · x + b &nbsp;|&nbsp; P₁ einsetzen</div><div class=eq>{7} = {8} · {9} + b</div><div class=eq>1800 = {10} + b &nbsp;|&nbsp; {11}</div><div class=eq>b = {12}</div><b>Funktionsgleichung</b><div class=eq>f(x) = {13} · x + {14}</div>`,
+g:[900,1800,10,4,-900,6,-150,1800,-150,4,-600,O(["+ 1800","+ 600","− 600","÷ (−150)"],1),2400,-150,2400],
+ok:"f(x) = −150x + 2400. Pro Woche sinkt die Menge um 150 Liter, am Anfang waren es 2400 Liter.",
+h:["Für m teilst du den Unterschied der y-Werte durch den Unterschied der x-Werte, mit P₂ vorne und P₁ hinten.","m = (900 − 1800) : (10 − 4). Danach setzt du P₁(4|1800) und m = −150 in y = m·x + b ein: 1800 = −600 + b. Forme dann nach b um."]},
+{t:"Wassermenge nach 6 Wochen",q:"Wie viel Wasser ist nach 6 Wochen noch im Tank?",v:{o:["f(x) = 6","f(0) = ?","f(6) = ?","f(x) = 0"],a:2,ok:"Die Zeit x = 6 ist gegeben, gesucht ist der zugehörige y-Wert, also die Wassermenge.",w:"Die 6 Wochen sind die Zeit, also ein x-Wert. Gesucht ist die Wassermenge, also der y-Wert dazu."},
+tpl:`<div class=eq>f(6) = {0} · {1} + {2}</div><div class=eq>f(6) = {3} + 2400</div><div class=eq>f(6) = {4}</div>`,
+g:[-150,6,2400,-900,1500],ok:"Nach 6 Wochen sind noch 1500 Liter im Tank.",
+h:["Überlege, was gegeben ist und was gesucht wird: Bekannt ist die Zeit (6 Wochen), gesucht ist die Wassermenge.","Zu einem gegebenen x gehört ein y-Wert. Setze x = 6 in die Funktionsgleichung ein und rechne Punkt vor Strich."]},
+{t:"Zeitpunkt für 600 Liter",q:"Nach wie vielen Wochen sind nur noch 600 Liter im Tank?",v:{o:["f(600) = ?","f(x) = 0","f(x) = 600","f(6) = ?"],a:2,ok:"600 Liter ist ein y-Wert. Gesucht ist das passende x, also die Zeit.",w:"600 Liter ist eine Wassermenge, also ein y-Wert. Gesucht ist die Zeit x, bei der f(x) diesen Wert annimmt."},
+tpl:`<div class=eq>f(x) = 600</div><div class=eq>−150x + 2400 = 600 &nbsp;|&nbsp; {0}</div><div class=eq>−150x = {1} &nbsp;|&nbsp; {2}</div><div class=eq>x = {3}</div>`,
+g:[O(S1,1),-1800,O(D,1),12],ok:"Nach 12 Wochen sind noch 600 Liter im Tank.",
+h:["Die Wassermenge (600 Liter) ist ein y-Wert und bekannt. Gesucht ist die Zeit, also der x-Wert.","Setze den y-Wert gleich f(x) und forme nach x um: erst 2400 subtrahieren, dann durch −150 teilen. Minus durch Minus ergibt Plus."]},
+{t:"Wann ist der Tank leer?",q:"Nach wie vielen Wochen ist der Tank leer?",v:{o:["f(0) = ?","f(x) = 2400","f(x) = 0","f(x) = 150"],a:2,ok:"„Leer“ heißt y = 0. Gesucht ist das x mit f(x) = 0.",w:"Leer bedeutet 0 Liter, also y = 0. Gesucht ist die Zeit x, zu der das eintritt."},
+tpl:`<div class=eq>f(x) = 0</div><div class=eq>−150x + 2400 = 0 &nbsp;|&nbsp; {0}</div><div class=eq>−150x = {1} &nbsp;|&nbsp; {2}</div><div class=eq>x = {3}</div><div class=eq>Nullstelle N({4}|{5}): Nach dieser Zeit ist der Tank {6}.</div>`,
+g:[O(S1,1),-2400,O(D,1),16,16,0,O(["leer","voll","halb voll"],0)],ok:"Nach 16 Wochen ist der Tank leer: N(16|0).",
+h:["„Leer“ bedeutet: 0 Liter im Tank, also y = 0. Der Graph schneidet dort die x-Achse.","Rechne wie in Aufgabe 4, nur steht rechts jetzt 0: erst 2400 subtrahieren, dann durch −150 teilen."]},
+{t:"Zweiter Tank: gleich viel Wasser",q:"Ein zweiter Tank (Regenwasser) enthält zu Beginn 400 Liter und wird jede Woche um 100 Liter gefüllt. Wann haben beide Tanks gleich viel Wasser, und wie viel?",v:{o:["f(x) = 0","g(0) = ?","f(x) = g(x)","f(x) = 400"],a:2,ok:"Gleich viel Wasser heißt: Beide Funktionen haben denselben y-Wert. Gesucht ist der Schnittpunkt, also x und y.",w:"Gleich viel Wasser bedeutet: Der Wasserstand von Tank 1 und Tank 2 stimmt überein, also sind beide Funktionswerte gleich."},
+tpl:`<b>a) Zweite Funktion</b><div class=eq>g(x) = {0} · x + {1} &nbsp;Der Graph von g ist {2}.</div><b>b) Gleichsetzen: f(x) = g(x)</b><div class=eq>−150x + 2400 = 100x + 400 &nbsp;|&nbsp; {3}</div><div class=eq>2400 = {4}x + 400 &nbsp;|&nbsp; {5}</div><div class=eq>{6} = 250x &nbsp;|&nbsp; {7}</div><div class=eq>x = {8}</div><b>c) y-Wert berechnen</b> (x in f einsetzen)<div class=eq>f(8) = −150 · 8 + 2400 = {9}</div><div class=eq>Schnittpunkt S({10}|{11})</div>`,
+g:[100,400,O(["fallend","steigend"],1),O(["− 100x","+ 150x","− 2400","+ 2400"],1),250,O(["+ 400","− 400","÷ 250","− 250x"],1),2000,O(["· 250","+ 250","÷ 250"],2),8,1200,8,1200],
+ok:"Nach 8 Wochen enthalten beide Tanks je 1200 Liter: S(8|1200).",
+h:["Gleich viel Wasser heißt: Beide Funktionen haben denselben y-Wert. Das gilt genau am Schnittpunkt der beiden Graphen.","Setze f(x) = g(x). Addiere 150x, subtrahiere 400 und teile durch 250. Setze das Ergebnis x danach in f (oder g) ein, um y zu erhalten."]}
+];
+const done=[0,0,0,0,0,0],hc=[0,0,0,0,0,0],er=[0,0,0,0,0,0];
+$("tasks").innerHTML=T.map((t,i)=>`<section class="card${i?" lock":""}" id="c${i}"><h2><span class="n">${i+1}</span>${t.t}<span class="eb" id="e${i}" hidden></span></h2><p>${t.q}</p>${t.v?`<div class="v" id="v${i}"><b>Was ist hier gesucht?</b><div class="opts">${t.v.o.map((o,j)=>`<button class="opt" onclick="vf(${i},${j},this)">${o}</button>`).join("")}</div><div class="fb" id="vb${i}" aria-live="polite"></div></div>`:""}<div id="k${i}"${t.v?" hidden":""}>${t.tpl.replace(/\{(\d+)\}/g,(_,k)=>{const g=t.g[k],id=`g${i}_${k}`;return g.o?`<select class="g" id="${id}" aria-label="Auswahl"><option value="">auswählen</option>${g.o.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select>`:`<input class="g" id="${id}" autocomplete="off" aria-label="Eingabe">`})}</div><div class="act"><button class="btn" id="p${i}" onclick="chk(${i})"${t.v?" hidden":""}>Prüfen</button><button class="btn s" id="b${i}" onclick="tip(${i})">💡 Tipp 1</button></div><div id="t${i}"></div><div class="fb" id="f${i}" aria-live="polite"></div></section>`).join("");
+function cnt(){const t=er.reduce((a,b)=>a+b),r=$("er");if(r){r.textContent="Fehlversuche: "+t;r.style.color=t?"var(--bad)":"var(--mut)"}
+er.forEach((n,i)=>{const e=$("e"+i);e.hidden=!n;e.textContent="✗ "+n;e.setAttribute("aria-label",n+" Fehlversuche")});
+$("es").innerHTML=`<p><b>Deine Fehlversuche: ${t}</b></p><div class="eq" style="white-space:normal">`+er.map((n,i)=>`Aufgabe ${i+1}: ${n}`).join(" &nbsp;|&nbsp; ")+`</div><p>${t?"Schau dir die Aufgaben mit den meisten Fehlversuchen noch einmal an.":"Alles auf Anhieb richtig, stark!"} Gezählt wird jede falsche Auswahl und jede Prüfung mit mindestens einer falschen Lücke.</p>`}
+function vf(i,j,el){const v=T[i].v,b=$("vb"+i);
+if(j!==v.a){el.classList.add("bad");el.disabled=true;b.className="fb bad";b.textContent="Nicht ganz. "+v.w;er[i]++;cnt();return}
+document.querySelectorAll(`#v${i} .opt`).forEach((e,k)=>{e.disabled=true;e.classList.toggle("ok",k===v.a)});
+b.className="fb ok";b.textContent="✓ Genau. "+v.ok;$("k"+i).hidden=false;$("p"+i).hidden=false}
+function tip(i){if(hc[i]>1)return;$("t"+i).insertAdjacentHTML("beforeend",`<div class="tip"><b>Tipp ${hc[i]+1}:</b> ${T[i].h[hc[i]]}</div>`);hc[i]++;const b=$("b"+i);if(hc[i]>1){b.disabled=true;b.textContent="Beide Tipps angezeigt"}else b.textContent="💡 Tipp 2"}
+function chk(i){const t=T[i];let all=1;
+t.g.forEach((g,k)=>{const e=$(`g${i}_${k}`);let ok;
+if(g.o)ok=e.value===String(g.a);
+else{const s=e.value.replace(/\s/g,"").replace("−","-").replace(/^(-?\d{1,3})\.(\d{3})$/,"$1$2").replace(",",".");const v=s===""?NaN:Number(s);ok=[].concat(g).some(a=>Math.abs(a-v)<1e-9)}
+e.classList.toggle("ok",ok);e.classList.toggle("bad",!ok);if(!ok)all=0});
+const f=$("f"+i);
+if(!all){f.className="fb bad";f.textContent="Noch nicht ganz richtig. Prüfe die rot markierten Lücken noch einmal oder öffne einen Tipp.";er[i]++;cnt();return}
+done[i]=1;const c=$("c"+i);c.classList.add("done");c.querySelectorAll(".g").forEach(e=>e.disabled=true);c.querySelector(".act").hidden=true;
+f.className="fb ok";f.textContent="✓ Richtig! "+t.ok;
+if(i<5){const n=$("c"+(i+1));n.classList.remove("lock");const b=document.createElement("button");b.className="btn";b.textContent="Weiter zu Aufgabe "+(i+2);b.onclick=()=>n.scrollIntoView({behavior:"smooth"});f.after(b)}
+upd()}
+function upd(){const n=done.reduce((a,b)=>a+b);$("pr").innerHTML=done.map((d,i)=>`<span class="${d?"on":""}">${i+1}</span>`).join("")+`<span id="pt" style="border:0;width:auto;background:none">${n} von 6 gelöst</span><span id="er" style="border:0;width:auto;background:none"></span>`;cnt();
+$("leg").innerHTML=(n>=2?`<span style="color:var(--f)">f(x) = −150·x + 2400</span>`:"")+(n>=6?` &nbsp; <span style="color:var(--g)">g(x) = 100·x + 400</span>`:"");
+draw(n);if(n==6){$("sum").hidden=false;setTimeout(()=>$("sum").scrollIntoView({behavior:"smooth"}),500)}}
+function draw(n){const W=400,H=300,L=52,R=12,P=24,B=34,X=18,Y=2800,px=x=>L+x/X*(W-L-R),py=y=>H-B-y/Y*(H-B-P);let s="";
+for(let y=0;y<=Y;y+=400)s+=`<path class="gr" d="M${L} ${py(y)}H${W-R}"/><text x="${L-6}" y="${py(y)+4}" text-anchor="end">${y}</text>`;
+for(let x=0;x<=X;x+=2)s+=`<path class="gr" d="M${px(x)} ${P}V${H-B}"/><text x="${px(x)}" y="${H-B+14}" text-anchor="middle">${x}</text>`;
+s+=`<path class="ax" d="M${L} ${P}V${H-B}H${W-R}"/><text x="${W-R}" y="${H-4}" text-anchor="end">Zeit x in Wochen</text><text x="6" y="12">Liter y</text>`;
+const ln=(a,b,c,d,k)=>`<path fill="none" d="M${px(a)} ${py(b)}L${px(c)} ${py(d)}" style="stroke:var(--${k});stroke-width:2.5"/>`,
+pt=(x,y,l,k,dx,dy)=>`<circle cx="${px(x)}" cy="${py(y)}" r="4.5" style="fill:var(--${k})"/><text x="${px(x)+dx}" y="${py(y)+dy}" style="fill:var(--${k});font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:3px">${l}</text>`;
+if(n>=6)s+=ln(0,400,18,2200,"g");if(n>=2)s+=ln(0,2400,16,0,"f");
+if(n>=1)s+=pt(4,1800,"P₁(4|1800)","f",8,-8)+pt(10,900,"P₂(10|900)","f",8,-8);
+if(n>=3)s+=pt(6,1500,"(6|1500)","f",8,-8);if(n>=4)s+=pt(12,600,"(12|600)","f",8,-8);if(n>=5)s+=pt(16,0,"N(16|0)","f",-12,-14);
+if(n>=6)s+=pt(8,1200,"S(8|1200)","g",10,-10);$("gr").innerHTML=s}
+upd();
+</script></body></html>
